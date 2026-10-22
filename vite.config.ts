@@ -12,6 +12,8 @@ export default defineConfig({
       input: {
         en: resolve(import.meta.dirname, "index.html"),
         nl: resolve(import.meta.dirname, "nl/index.html"),
+        checkEn: resolve(import.meta.dirname, "check/index.html"),
+        checkNl: resolve(import.meta.dirname, "nl/check/index.html"),
       },
     },
   },

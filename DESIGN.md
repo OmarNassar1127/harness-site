@@ -192,3 +192,23 @@ stage is tied to the home timeline, and a flat fold reads better at phone size.
 Build: `content/agents-*.mjs` holds the copy, `scripts/agents.mjs` renders the
 pages (called by `scripts/pages.mjs`), `src/agents.ts` and `src/agents.css` hold
 the behaviour and styles.
+
+## /check: the free CLAUDE.md check
+
+`/check/` (en) and `/nl/check/` (nl). Offer: the developer emails their CLAUDE.md
+or .claude settings. Within 48 hours Omar replies with 3 fixes: rules that must be
+hooks, missing completion checks, and one more thing that stands out. Free, no
+call. It is a lead magnet for the harness setup.
+
+Layout, one column, mobile-first: headline with the CTA and "Copy email"; the
+reply as a card with three numbered fixes; "How it works" in three steps; the
+prefilled email as a tappable card with the CTA again, a note to remove secrets,
+and a link to the harness setup. The CTA is a mailto to omarnassar1127@gmail.com
+with subject "CLAUDE.md check" and a prefilled body. No form backend.
+
+The home page links to it from the hero (a text link next to "Book a setup", so
+the primary CTA stays the only button) and from the footer.
+
+Build: `content/check-*.mjs` holds the copy, `scripts/checkpage.mjs` renders the
+pages (called by `scripts/pages.mjs`), `src/check.ts` and `src/check.css` hold the
+behaviour and styles, `scripts/og-check.mjs` renders `public/og-check-*.png`.

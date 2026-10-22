@@ -64,6 +64,7 @@ export default {
     emailMe: "Email me",
     alt: "The harness module from the front, gate open, lamp ring orange.",
   },
+  check: { path: "/check/", label: "Free CLAUDE.md check" },
   agents: { path: "https://virelio.nl/en/solutions/", label: "AI agents for your business" },
   footer: { line: "Omar Nassar, AI engineer in the Netherlands." },
 };

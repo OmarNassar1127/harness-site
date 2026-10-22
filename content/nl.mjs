@@ -64,6 +64,7 @@ export default {
     emailMe: "Mail me",
     alt: "De harness-module van voren, gate open, lampring oranje.",
   },
+  check: { path: "/nl/check/", label: "Gratis CLAUDE.md-check" },
   agents: { path: "https://virelio.nl/oplossingen/", label: "AI-agents voor je bedrijf" },
   footer: { line: "Omar Nassar, AI engineer in Nederland." },
 };

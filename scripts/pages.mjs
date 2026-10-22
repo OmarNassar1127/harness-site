@@ -1,10 +1,13 @@
-// Writes index.html (EN) and nl/index.html (NL) from content/*.mjs, plus sitemap, robots and CNAME.
+// Writes index.html (EN), nl/index.html (NL) and the /check/ pair from content/*.mjs, plus sitemap, robots and CNAME.
 // Vite then bundles them. Run before `vite` and `vite build`.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import en from "../content/en.mjs";
 import nl from "../content/nl.mjs";
+import checkEn from "../content/check-en.mjs";
+import checkNl from "../content/check-nl.mjs";
+import { renderCheck } from "./checkpage.mjs";
 import { TOTAL, TERM, STILLS } from "../src/stage/timeline.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -179,7 +182,7 @@ ${cta(t, " btn-small")}
 ${still("hero", t.stillAlt)}
 <div class="copy copy-bottom" data-a="sub">
 <p class="sub">${esc(t.hero.sub)}</p>
-<div class="actions">${cta(t)}</div>
+<div class="actions">${cta(t)}<a class="btn btn-link" href="${t.check.path}">${esc(t.check.label)}</a></div>
 </div>
 </section>
 
@@ -243,7 +246,7 @@ ${still("book", t.book.alt)}
 <footer class="footer">
 <div class="footer-row">
 <p>${esc(t.footer.line)}</p>
-<p class="footer-links"><a href="${esc(mailto(t))}">${esc(t.book.emailMe)}</a><a href="${LINKEDIN_URL}" rel="me noopener">LinkedIn</a><a href="${t.agents.path}">${esc(t.agents.label)}</a><a href="${other.path}" hreflang="${other.lang}" lang="${other.lang}">${esc(t.nav.switchLabel)}</a></p>
+<p class="footer-links"><a href="${esc(mailto(t))}">${esc(t.book.emailMe)}</a><a href="${LINKEDIN_URL}" rel="me noopener">LinkedIn</a><a href="${t.check.path}">${esc(t.check.label)}</a><a href="${t.agents.path}">${esc(t.agents.label)}</a><a href="${other.path}" hreflang="${other.lang}" lang="${other.lang}">${esc(t.nav.switchLabel)}</a></p>
 </div>
 </footer>
 <div class="sr-only" aria-live="polite" data-copy-status></div>
@@ -266,6 +269,11 @@ ${body(t, other)}
 writeFileSync(join(ROOT, "index.html"), page(en, nl));
 mkdirSync(join(ROOT, "nl"), { recursive: true });
 writeFileSync(join(ROOT, "nl/index.html"), page(nl, en));
+const shared = { SITE, EMAIL, LINKEDIN_URL };
+mkdirSync(join(ROOT, "check"), { recursive: true });
+writeFileSync(join(ROOT, "check/index.html"), renderCheck(checkEn, checkNl, shared));
+mkdirSync(join(ROOT, "nl/check"), { recursive: true });
+writeFileSync(join(ROOT, "nl/check/index.html"), renderCheck(checkNl, checkEn, shared));
 // The business offers live on Virelio. Old /agents/ links (already sent to leads) redirect there.
 const redirect = (to) => `<!doctype html>
 <html><head><meta charset="utf-8"><title>Moved</title>
@@ -294,9 +302,11 @@ writeFileSync(
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entry(en, nl)}
 ${entry(nl, en)}
+${entry(checkEn, checkNl, "/check/")}
+${entry(checkNl, checkEn, "/check/")}
 </urlset>
 `,
 );
 writeFileSync(join(ROOT, "public/robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync(join(ROOT, "public/CNAME"), "harness.omardev.xyz\n");
-console.log("pages: index.html, nl/index.html, agents/index.html, nl/agents/index.html, sitemap.xml, robots.txt, CNAME");
+console.log("pages: index.html, nl/index.html, check/index.html, nl/check/index.html, agents/index.html, nl/agents/index.html, sitemap.xml, robots.txt, CNAME");

@@ -17,6 +17,7 @@ node scripts/shots.mjs <url> <dir>  # screenshots of each scene at 390x844 and 1
 - `content/en.mjs`, `content/nl.mjs`: all copy of the home page. `content/agents-en.mjs`, `content/agents-nl.mjs`: all copy of `/agents/`.
 - `scripts/agents.mjs`: renders `agents/index.html` and `nl/agents/index.html`. `src/agents.ts`, `src/agents.css`: its behaviour and styles.
 - `scripts/og-agents.mjs <url>`: renders `public/og-agents-*.png` from a running preview.
+- `content/check-*.mjs`, `scripts/checkpage.mjs`, `src/check.ts`, `src/check.css`: the free CLAUDE.md check at `/check/` and `/nl/check/`. `node scripts/og-check.mjs` renders `public/og-check-*.png`.
 - `scripts/pages.mjs`: writes `index.html`, `nl/index.html`, `public/sitemap.xml`, `public/robots.txt` and `public/CNAME`.
 - `src/stage/timeline.js`: the scenes, their scroll lengths, the terminal replay and the pose of every 3D moment at each scroll position.
 - `src/stage/objects.js`: the 3D objects. `src/stage/world.js`: the five moments and their motion. `src/stage/stage.js`: renderer, light and framing.
