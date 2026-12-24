@@ -1,7 +1,7 @@
 // Renderer, studio light, a fixed camera, and the placement of each 3D moment on screen.
 import * as THREE from "three";
 import { buildWorld } from "./world.js";
-import { pose } from "./timeline.js";
+import { CATCH_P, HERO_P, pose } from "./timeline.js";
 
 const FOV = 30;
 const CAM_Z = 14;
@@ -90,7 +90,17 @@ export async function createStage(canvas, { font, fixedFrame = null, maxDpr = 2 
     const half = (s * min) / 2 / height;
     return { ...fr, s, y: Math.min(Math.max(fr.y, top + half), bottom - half) };
   };
-  const frameOf = (P, name) => fixedFrame || (portrait() ? fit(P.frames[name].P, name) : P.frames[name].L);
+  // A short phone screen: the hero gate takes the size and height of the poster (styles.css), the wire fits between its copy and the terminal.
+  const own = {};
+  const setFrame = (name, frame) => (own[name] = frame);
+  const short = (fr, name) => {
+    const o = own[name];
+    if (!o) return fr;
+    const k = name === "gate" ? Math.min(1, Math.max(0, (CATCH_P.s - fr.s) / (CATCH_P.s - HERO_P.s))) : 1; // 1 in the hero, 0 from the catch on
+    const from = name === "gate" ? HERO_P : fr;
+    return { ...fr, s: fr.s + (o.s - from.s) * k, y: fr.y + (o.y - from.y) * k + (o.drop ?? 0) * (1 - k) };
+  };
+  const frameOf = (P, name) => fixedFrame || (portrait() ? short(fit(P.frames[name].P, name), name) : P.frames[name].L);
 
   /** World position that puts a moment of radius R at its screen frame. */
   function placer(P) {
@@ -154,5 +164,5 @@ export async function createStage(canvas, { font, fixedFrame = null, maxDpr = 2 
   if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
   renderPose(pose(0));
 
-  return { renderer, setSize, setTop, render, renderPose, anchors, bounds, canvas };
+  return { renderer, setSize, setTop, setFrame, render, renderPose, anchors, bounds, canvas };
 }

@@ -82,10 +82,12 @@ const hold = (f) => frameTrack([[0, f], [1, f]]);
 const on = (keys) => track(keys);
 
 // Where each 3D moment sits on screen: landscape (L) and portrait (P) frames.
+export const HERO_P = { x: 0.6, y: 0.545, s: 1.36 };
+export const CATCH_P = { x: 0.5, y: 0.6, s: 1.6 };
 const FRAMES = {
   gate: {
     L: frameTrack([[0, { x: 0.71, y: 0.54, s: 0.9 }], [at("hero", 0.7), { x: 0.71, y: 0.54, s: 0.9 }], [at("catch", 0.2), { x: 0.71, y: 0.54, s: 0.98 }]]),
-    P: frameTrack([[0, { x: 0.6, y: 0.545, s: 1.36 }], [at("hero", 0.7), { x: 0.6, y: 0.545, s: 1.36 }], [at("catch", 0.2), { x: 0.5, y: 0.6, s: 1.6 }]]),
+    P: frameTrack([[0, HERO_P], [at("hero", 0.7), HERO_P], [at("catch", 0.2), CATCH_P]]),
   },
   parts: { L: hold({ x: 0.56, y: 0.57, s: 1.0 }), P: hold({ x: 0.5, y: 0.585, s: 1.38 }) },
   wire: { L: hold({ x: 0.27, y: 0.56, s: 0.8 }), P: hold({ x: 0.5, y: 0.42, s: 1.0 }) },

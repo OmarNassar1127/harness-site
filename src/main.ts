@@ -134,6 +134,22 @@ function startMotion() {
       const bottom = copy.getBoundingClientRect().bottom - scene.getBoundingClientRect().top;
       stage.setTop(moment, (bottom + 12) / canvas.clientHeight);
     }
+    // The live gate starts exactly where the poster stands.
+    const poster = document.querySelector<HTMLElement>(".poster");
+    const min = Math.min(canvas.clientWidth, canvas.clientHeight);
+    // In the catch its siren reaches 0.29 of its size (1.6) above the centre (0.6): lower when the copy above it has a third line.
+    const said = document.querySelector<HTMLElement>("#catch .sub");
+    const drop = said ? Math.max(0, said.offsetTop + said.offsetHeight + 8 - (0.6 * canvas.clientHeight - 0.29 * 1.6 * min)) / canvas.clientHeight : 0;
+    if (poster) stage.setFrame("gate", { s: (poster.offsetWidth * 0.94) / min, y: poster.offsetTop / canvas.clientHeight, drop });
+    // The birds stand on the edge of the terminal (0.045 of the size below the centre) and reach 0.195 above it: smaller when the copy needs the room.
+    const sub = document.querySelector<HTMLElement>("#replay .sub");
+    const term = document.querySelector<HTMLElement>("#replay .term");
+    if (sub && term) {
+      const over = sub.offsetTop + sub.offsetHeight + 6;
+      const size = Math.min(1, (term.offsetTop + 4 - over) / 0.24 / min);
+      if (size < 1) stage.setFrame("wire", { s: Math.max(0.5, size), y: (term.offsetTop + 4 - 0.045 * Math.max(0.5, size) * min) / canvas.clientHeight });
+      else stage.setFrame("wire", null);
+    }
     // The six parts sit between the headline and the closing line; their labels need ~44px above each part.
     const parts = document.getElementById("parts");
     const head = parts?.querySelector<HTMLElement>(".copy-top");

@@ -231,7 +231,14 @@ p, li { text-wrap: pretty; }
   transition: opacity 400ms var(--ease);
   --fx: 0.71; --fy: 0.54; --fs: 0.9;
 }
-@media (max-aspect-ratio: 9/10) { .motion .poster { --fx: 0.6; --fy: 0.545; --fs: 1.36; } }
+@media (max-aspect-ratio: 9/10) {
+  /* The gate fills the space between the headline (--head, 278px for the four Dutch lines) and the sub (--foot from the bottom, 174px when the link wraps).
+     Its lamp reaches 0.331 of --d above the centre and the whole gate is 0.604 of --d high, so on a short screen it gets smaller and lower and never covers a word.
+     main.ts gives the same size and place to the live gate. */
+  .motion .poster { --fx: 0.6; --head: 230px; --foot: 124px; --d: max(40vw, min(136vw, (100svh - 8px - var(--head) - var(--foot)) / 0.604)); width: calc(var(--d) / 0.94); top: max(54.5svh, var(--head) + 0.331 * var(--d)); }
+  .motion:lang(nl) .poster { --head: 278px; --foot: 174px; }
+}
+@media (max-aspect-ratio: 9/10) and (max-width: 389px) { .motion .poster { --foot: 174px; } }
 .motion .is-live .poster { opacity: 0; }
 .motion .still { display: none; }
 .motion .scene {

@@ -25,6 +25,8 @@ node scripts/shots.mjs <url> <dir>  # screenshots of each scene at 390x844 and 1
 - `tools/still.html`: renders one still of the 3D at a story time, for the keyframe and Open Graph scripts.
 - `DESIGN.md`: the scene list, what each scene must make the visitor believe, and the exemplar it stands beside.
 
+On a phone the hero gate gets its size and place from `.motion .poster` in `src/styles.css` (`--head`, `--foot`); `src/main.ts` gives the live gate, the catch and the canaries the room that the copy leaves. Look at 393 x 659 (Safari with its bars) in both languages after a change to the headline or the sub.
+
 Run `node scripts/keyframes.mjs` again after a change to `src/stage/`. The stills are the hero poster and the reduced-motion version of each scene.
 
 GitHub Actions deploys to GitHub Pages on every push to `main`.
